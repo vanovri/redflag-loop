@@ -300,6 +300,10 @@
     select:focus, textarea:focus {
       border-color: var(--accent);
     }
+    select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
     textarea {
       min-height: 135px;
       font-family: var(--mono);
@@ -442,7 +446,7 @@
             Select Preset Marketplace Scenario (All 6 Categories + Hard Negatives) or Type Below:
           </label>
           <select id="preset-select" onchange="loadPresetSample()"></select>
-          <textarea id="sandbox-input" oninput="runSandboxEvaluation()" placeholder="Ketik pesan chat pembeli/penjual Bahasa Indonesia di sini..."></textarea>
+          <textarea id="sandbox-input" aria-label="Pesan chat pembeli atau penjual yang akan dievaluasi" oninput="runSandboxEvaluation()" placeholder="Ketik pesan chat pembeli/penjual Bahasa Indonesia di sini..."></textarea>
           <div style="margin-top: 0.55rem; font-size: 0.76rem; color: var(--text-muted);">
             Tip: Toggle between <strong>Generation 3</strong> and <strong>Generation 0</strong> above to see how Gen 0 falsely blocks legitimate <em>cek resi JNT</em> / <em>Pusat Resolusi</em> chats while missing obfuscated scams.
           </div>

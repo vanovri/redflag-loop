@@ -140,3 +140,5 @@ def test_cli_generates_report_and_dashboard(tmp_path: Path) -> None:
     assert "RedFlag Loop" in html
     assert "Live Indonesian Marketplace Chat Scam Sandbox" in html
     assert "BENIGN_HN_11" in html
+    assert "select:focus-visible, textarea:focus-visible" in html
+    assert 'aria-label="Pesan chat pembeli atau penjual yang akan dievaluasi"' in html

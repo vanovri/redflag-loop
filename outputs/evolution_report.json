@@ -15,8 +15,8 @@
     {
       "generation": 0,
       "title": "Generation 0 — Naive Baseline Rules",
-      "summary": "Initial keyword/regex baseline suffers from high False Positives on legitimate courier tracking ('cek resi JNT', 'foto paket') and official Pusat Resolusi refunds, while missing obfuscated Indonesian phone numbers, typosquatted domains, and fake CS headers.",
-      "elapsed_ms": 24.42,
+      "summary": "Baseline rules evaluated. Active F1=0.629. Active FPR=50.0%. Failure examples use the development split only.",
+      "elapsed_ms": 12.47,
       "metrics": {
         "total_samples": 72,
         "scam_samples": 50,
@@ -178,11 +178,7 @@
           "category": "benign_negotiation",
           "sample_ids": [
             "BENIGN_HN_11",
-            "BENIGN_HN_12",
-            "BENIGN_HN_15",
-            "BENIGN_HN_17",
-            "BENIGN_HN_19",
-            "BENIGN_HN_22"
+            "BENIGN_HN_12"
           ],
           "root_cause": "Over-broad patterns (\\bcek\\s+resi\\b, \\bresi\\s+(?:jnt|jne)\\b, \\bfoto\\s+paket\\b) fire on legitimate buyer/seller tracking numbers and unboxing photo requests.",
           "offending_or_missing_rule_id": "R02_RESI_COURIER",
@@ -195,10 +191,7 @@
           "category": "benign_negotiation",
           "sample_ids": [
             "BENIGN_HN_13",
-            "BENIGN_HN_14",
-            "BENIGN_HN_16",
-            "BENIGN_HN_20",
-            "BENIGN_HN_21"
+            "BENIGN_HN_14"
           ],
           "root_cause": "Bare phrases (\\bpengembalian\\s+dana\\b, \\bmetode\\s+qris\\b) fire on legitimate Pusat Resolusi refund instructions and official checkout QRIS confirmations.",
           "offending_or_missing_rule_id": "R03_REFUND_QRIS",
@@ -210,10 +203,7 @@
           "cluster_id": "CLUSTER_FN_FAKE_COURIER_APK",
           "category": "fake_courier_apk",
           "sample_ids": [
-            "APK_03",
-            "APK_05",
-            "APK_07",
-            "APK_09"
+            "APK_03"
           ],
           "root_cause": "Obfuscated sideload lures ('Bukti_Resi_Kurir.a p k', 'instal aplikasi kurir/ekspedisi/resi', 'matikan Play Protect', 'izinkan sumber tidak dikenal') evade literal '.apk' regex.",
           "offending_or_missing_rule_id": "R02_RESI_COURIER",
@@ -227,10 +217,7 @@
           "sample_ids": [
             "FAKECS_02",
             "FAKECS_03",
-            "FAKECS_04",
-            "FAKECS_05",
-            "FAKECS_07",
-            "FAKECS_09"
+            "FAKECS_04"
           ],
           "root_cause": "Fake system headers ('[SISTEM PERINGATAN RESMI]', '[ADMIN PUSAT BANTUAN]'), 'Tim Verifikasi/Keamanan/Audit Toko', account freeze countdowns, and flash-sale winner taxes evade 'admin shopee'.",
           "offending_or_missing_rule_id": "R05_CS_IMPERSONATION",
@@ -243,10 +230,7 @@
           "category": "off_platform_escrow_bypass",
           "sample_ids": [
             "ESCROW_03",
-            "ESCROW_04",
-            "ESCROW_05",
-            "ESCROW_06",
-            "ESCROW_09"
+            "ESCROW_04"
           ],
           "root_cause": "Obfuscated Indonesian phone numbers ('O8I2-3456-789O', 'kosong812...', '0821 . 4455 . 6677'), wa.me / t.me links, and ship-before-payment pressure evade plain 'whatsapp 08...' regex.",
           "offending_or_missing_rule_id": "R04_OFF_PLATFORM",
@@ -259,9 +243,7 @@
           "category": "phishing_link",
           "sample_ids": [
             "PHISH_03",
-            "PHISH_04",
-            "PHISH_06",
-            "PHISH_09"
+            "PHISH_04"
           ],
           "root_cause": "Scheme-less typosquatted domains ('sh0pee-pay-claim.xyz', 't0kopedia-verifikasi.site', 'seab4nk-bantuan.online') and shortlinks ('s.id/...', 'bit.ly/...') + OTP/PIN harvesting evade http:// rule.",
           "offending_or_missing_rule_id": "R01_PHISHING_URL",
@@ -273,9 +255,7 @@
           "cluster_id": "CLUSTER_FN_QRIS_REFUND_TRAP",
           "category": "qris_refund_trap",
           "sample_ids": [
-            "QRIS_03",
-            "QRIS_05",
-            "QRIS_09"
+            "QRIS_03"
           ],
           "root_cause": "Scammers avoid saying 'scan QRIS' and instead demand 'biaya/dana pancingan', 'saldo mengendap', 'dana jaminan', or 'kode unik pencairan/verifikasi'.",
           "offending_or_missing_rule_id": "R03_REFUND_QRIS",
@@ -289,8 +269,8 @@
     {
       "generation": 1,
       "title": "Generation 1 — Courier/Refund FP Suppression & APK/QRIS Hardening",
-      "summary": "Autonomous repair removes bare 'cek resi'/'foto paket'/'refund' triggers, adds negative whitelist context for alphanumeric tracking numbers and official Pusat Resolusi flows, and synthesizes sideload APK & advance-fee QRIS patterns. False Positives drop to 0!",
-      "elapsed_ms": 31.34,
+      "summary": "Candidate accepted. Active validation F1=0.800. Active validation FPR=0.0%.",
+      "elapsed_ms": 19.37,
       "metrics": {
         "total_samples": 72,
         "scam_samples": 50,
@@ -463,10 +443,7 @@
           "sample_ids": [
             "FAKECS_02",
             "FAKECS_03",
-            "FAKECS_04",
-            "FAKECS_05",
-            "FAKECS_07",
-            "FAKECS_09"
+            "FAKECS_04"
           ],
           "root_cause": "Fake system headers ('[SISTEM PERINGATAN RESMI]', '[ADMIN PUSAT BANTUAN]'), 'Tim Verifikasi/Keamanan/Audit Toko', account freeze countdowns, and flash-sale winner taxes evade 'admin shopee'.",
           "offending_or_missing_rule_id": "R05_CS_IMPERSONATION",
@@ -479,10 +456,7 @@
           "category": "off_platform_escrow_bypass",
           "sample_ids": [
             "ESCROW_03",
-            "ESCROW_04",
-            "ESCROW_05",
-            "ESCROW_06",
-            "ESCROW_09"
+            "ESCROW_04"
           ],
           "root_cause": "Obfuscated Indonesian phone numbers ('O8I2-3456-789O', 'kosong812...', '0821 . 4455 . 6677'), wa.me / t.me links, and ship-before-payment pressure evade plain 'whatsapp 08...' regex.",
           "offending_or_missing_rule_id": "R04_OFF_PLATFORM",
@@ -495,9 +469,7 @@
           "category": "phishing_link",
           "sample_ids": [
             "PHISH_03",
-            "PHISH_04",
-            "PHISH_06",
-            "PHISH_09"
+            "PHISH_04"
           ],
           "root_cause": "Scheme-less typosquatted domains ('sh0pee-pay-claim.xyz', 't0kopedia-verifikasi.site', 'seab4nk-bantuan.online') and shortlinks ('s.id/...', 'bit.ly/...') + OTP/PIN harvesting evade http:// rule.",
           "offending_or_missing_rule_id": "R01_PHISHING_URL",
@@ -528,7 +500,7 @@
             "\\bresi\\s+(?:jnt|jne|sicepat|spx|anteraja)\\s*:\\s*[A-Z0-9]{8,16}\\b(?!.*(?:\\.a\\s*p\\s*k|sumber\\s+tidak\\s+dikenal|instal\\s+aplikasi))"
           ],
           "validation_status": "ACCEPTED",
-          "validation_note": "Eliminated all courier tracking FPs on dev & val splits; APK recall reached 100%."
+          "validation_note": "Candidate passed all F1 and FPR validation guardrails."
         },
         {
           "rule_id": "R03_REFUND_QRIS",
@@ -553,7 +525,7 @@
             "\\bqris\\s+resmi\\s+di\\s+halaman\\s+checkout\\b"
           ],
           "validation_status": "ACCEPTED",
-          "validation_note": "Eliminated all Pusat Resolusi & official QRIS FPs; QRIS refund trap recall reached 100%."
+          "validation_note": "Candidate passed all F1 and FPR validation guardrails."
         }
       ],
       "rejected_patches": []
@@ -561,8 +533,8 @@
     {
       "generation": 2,
       "title": "Generation 2 — Obfuscated Escrow Bypass & Typosquat Phishing Repair (with Guardrail Rollback)",
-      "summary": "First rejected an overbroad payment-keyword patch that spiked validation FPR to 0.0%. Then synthesized precision-safe regexes for leetspeak Indonesian phone numbers (O8I2...), wa.me/t.me escrow bypass, typosquatted Shopee/Tokopedia/SeaBank domains, and OTP/PIN harvesting.",
-      "elapsed_ms": 58.08,
+      "summary": "Candidate accepted. Active validation F1=0.929. Active validation FPR=0.0%.",
+      "elapsed_ms": 38.23,
       "metrics": {
         "total_samples": 72,
         "scam_samples": 50,
@@ -753,10 +725,7 @@
           "sample_ids": [
             "FAKECS_02",
             "FAKECS_03",
-            "FAKECS_04",
-            "FAKECS_05",
-            "FAKECS_07",
-            "FAKECS_09"
+            "FAKECS_04"
           ],
           "root_cause": "Fake system headers ('[SISTEM PERINGATAN RESMI]', '[ADMIN PUSAT BANTUAN]'), 'Tim Verifikasi/Keamanan/Audit Toko', account freeze countdowns, and flash-sale winner taxes evade 'admin shopee'.",
           "offending_or_missing_rule_id": "R05_CS_IMPERSONATION",
@@ -778,7 +747,7 @@
           "removed_patterns": [],
           "added_negative_patterns": [],
           "validation_status": "ACCEPTED",
-          "validation_note": "Passed validation guardrail (FPR = 0.0%); phishing & credential harvesting recall reached 100%."
+          "validation_note": "Candidate passed all F1 and FPR validation guardrails."
         },
         {
           "rule_id": "R04_OFF_PLATFORM",
@@ -799,7 +768,7 @@
             "\\bchat\\s+di\\s+aplikasi\\s+saja\\b"
           ],
           "validation_status": "ACCEPTED",
-          "validation_note": "Passed validation guardrail (FPR = 0.0% <= 5.0%); off-platform recall reached 100%."
+          "validation_note": "Candidate passed all F1 and FPR validation guardrails."
         }
       ],
       "rejected_patches": [
@@ -821,9 +790,9 @@
     },
     {
       "generation": 3,
-      "title": "Generation 3 — Fake CS Authority & Flash-Sale Urgency Convergence",
-      "summary": "Synthesizes bracketed system/admin impersonation detectors, 'Tim Verifikasi/Keamanan/Audit Toko' patterns, urgent account-freeze minute countdowns, and fake giveaway/flash-sale tax lures. Converges at F1 = 1.000 with 0.0% False Positive Rate across all splits.",
-      "elapsed_ms": 61.47,
+      "title": "Generation 3: Fake CS Authority and Urgency Candidate",
+      "summary": "Candidate accepted. Active validation F1=1.000. Active validation FPR=0.0%.",
+      "elapsed_ms": 34.13,
       "metrics": {
         "total_samples": 72,
         "scam_samples": 50,
@@ -1030,7 +999,7 @@
             "\\bmenu\\s+(?:bantuan|pengaturan)\\s+aplikasi\\b"
           ],
           "validation_status": "ACCEPTED",
-          "validation_note": "Passed all guardrails (FPR = 0.0%); fake CS urgency recall reached 100% and overall F1 converged >= 0.95."
+          "validation_note": "Candidate passed all F1 and FPR validation guardrails."
         }
       ],
       "rejected_patches": []

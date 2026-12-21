@@ -9,7 +9,11 @@ import subprocess
 import pytest
 
 from redflag_loop.autonomous_loop import AutonomousRedFlagLoop
-from redflag_loop.cli import DEFAULT_DASHBOARD_PATH, build_dashboard_html
+from redflag_loop.cli import (
+    DEFAULT_DASHBOARD_PATH,
+    DEFAULT_REPORT_PATH,
+    build_dashboard_html,
+)
 from redflag_loop.engine import RuleEngine, load_corpus
 
 
@@ -105,3 +109,14 @@ def test_tracked_dashboard_matches_generator() -> None:
         return re.sub(r'"elapsed_ms": \d+(?:\.\d+)?', '"elapsed_ms": 0.0', text)
 
     assert normalize_elapsed(tracked_html) == normalize_elapsed(generated_html)
+
+
+def test_tracked_report_matches_loop_output() -> None:
+    generated = AutonomousRedFlagLoop().run().to_dict()
+    tracked = json.loads(DEFAULT_REPORT_PATH.read_text(encoding="utf-8"))
+
+    for payload in (generated, tracked):
+        for generation in payload["generations"]:
+            generation.pop("elapsed_ms", None)
+
+    assert tracked == generated

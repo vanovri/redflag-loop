@@ -9,7 +9,7 @@ import subprocess
 import pytest
 
 from redflag_loop.autonomous_loop import AutonomousRedFlagLoop
-from redflag_loop.cli import build_dashboard_html
+from redflag_loop.cli import DEFAULT_DASHBOARD_PATH, build_dashboard_html
 from redflag_loop.engine import RuleEngine, load_corpus
 
 
@@ -93,3 +93,15 @@ process.stdout.write(JSON.stringify({ presets: nodes.get('preset-select').innerH
         assert payload not in fragment
         assert "<img" not in fragment
         assert "&lt;img" in fragment
+
+
+def test_tracked_dashboard_matches_generator() -> None:
+    loop = AutonomousRedFlagLoop()
+    report = loop.run()
+    generated_html = build_dashboard_html(report, loop.samples)
+    tracked_html = DEFAULT_DASHBOARD_PATH.read_text(encoding="utf-8")
+
+    def normalize_elapsed(text: str) -> str:
+        return re.sub(r'"elapsed_ms": \d+(?:\.\d+)?', '"elapsed_ms": 0.0', text)
+
+    assert normalize_elapsed(tracked_html) == normalize_elapsed(generated_html)

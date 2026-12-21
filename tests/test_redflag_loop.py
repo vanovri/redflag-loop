@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 
 from redflag_loop.autonomous_loop import AutonomousRedFlagLoop, get_generation_0_rules
 from redflag_loop.cli import main
@@ -140,5 +142,31 @@ def test_cli_generates_report_and_dashboard(tmp_path: Path) -> None:
     assert "RedFlag Loop" in html
     assert "Live Indonesian Marketplace Chat Scam Sandbox" in html
     assert "BENIGN_HN_11" in html
-    assert "select:focus-visible, textarea:focus-visible" in html
-    assert 'aria-label="Pesan chat pembeli atau penjual yang akan dievaluasi"' in html
+
+    focus_rule_match = re.search(
+        r"select:focus-visible\s*,\s*textarea:focus-visible\s*\{([^}]*)\}",
+        html,
+    )
+    assert focus_rule_match is not None
+    focus_rule_body = focus_rule_match.group(1)
+    assert "outline: 2px solid var(--accent);" in focus_rule_body
+    assert "outline-offset: 2px;" in focus_rule_body
+
+    textarea_attrs: dict[str, str | None] | None = None
+
+    class _SandboxTextareaParser(HTMLParser):
+        def handle_starttag(
+            self, tag: str, attrs: list[tuple[str, str | None]]
+        ) -> None:
+            nonlocal textarea_attrs
+            if tag == "textarea":
+                attr_map = dict(attrs)
+                if attr_map.get("id") == "sandbox-input":
+                    textarea_attrs = attr_map
+
+    _SandboxTextareaParser().feed(html)
+    assert textarea_attrs is not None
+    assert (
+        textarea_attrs.get("aria-label")
+        == "Pesan chat pembeli atau penjual yang akan dievaluasi"
+    )
